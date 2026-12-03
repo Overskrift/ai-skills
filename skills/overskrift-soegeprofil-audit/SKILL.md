@@ -38,6 +38,10 @@ SKILL_DIR=/sti/til/overskrift-soegeprofil-audit   # tilpas
 mkdir -p ./audit-arbejde && cd ./audit-arbejde
 ```
 
+Overskrifts MCP-værktøjer omtales her ved deres korte navne, `list_search_terms`
+og `get_media_hits`. Din agent kan vise dem med et præfiks. Har du ikke adgang
+til dem, så sig til brugeren, at Overskrifts MCP-server skal forbindes først.
+
 ## Reference-filer
 
 - `references/soegesyntaks.md`: søgesyntaks, operatorernes rækkevidde og de
@@ -52,29 +56,34 @@ Al deterministisk logik ligger i `$SKILL_DIR/scripts/overskrift_audit.py`, som h
 
 ### 1. Find profilen
 
-Kald `mcp__Overskrift_dk__list_search_terms`. Match brugerens navn mod `title`, også delvist. Ved flere kandidater: spørg hvilken, med AskUserQuestion. Notér `id` og `searchterm` ordret.
+Kald `list_search_terms`. Match brugerens navn mod `title`, også delvist. Ved flere kandidater: spørg brugeren hvilken. Notér `id` og `searchterm` ordret.
 
 ### 2. Afklar formålet
 
 Formålet afgør hvad der er støj. Rækkefølge:
 
-1. Læs memory: `mcp__memory__memory_list`, derefter relevante `/areas/overskrift-*.md`. Formålet kan være noteret fra en tidligere audit.
+1. Har du en hukommelse, der gemmes mellem samtaler, så slå profilen op. Formålet kan være noteret fra en tidligere audit.
 2. Kan formålet udledes 100 % entydigt af titlen (fx et unikt firmanavn), brug det og skriv i rapporten hvad du har lagt til grund.
-3. Ellers: spørg med AskUserQuestion. Spørg om hvem eller hvad der overvåges, hvad omtalen bruges til, og hvad der udtrykkeligt IKKE er interessant.
+3. Ellers: spørg brugeren. Spørg om hvem eller hvad der overvåges, hvad omtalen bruges til, og hvad der udtrykkeligt IKKE er interessant.
 
-Når brugeren har oplyst formålet, skriv det til memory i samme tur, så næste audit ikke skal spørge igen. Tilføj en linje til `/areas/overskrift-soegestrenge.md` i formen: `- [stated] Formål med søgeprofilen "<titel>" (id <id>): <formål>`. Læs filen først for at få version-token.
+Når brugeren har oplyst formålet, og du har en sådan hukommelse, så gem det i samme tur, så næste audit ikke skal spørge igen, fx som `Formål med søgeprofilen "<titel>" (id <id>): <formål>`.
 
 ### 3. Hent rådata
 
-Kald `mcp__Overskrift_dk__get_media_hits` med `term` = profilens id, `date_from` = 30 dage siden, `date_to` = i dag.
+Kald `get_media_hits` med `term` = profilens id, `date_from` = 30 dage siden, `date_to` = i dag (YYYY-MM-DD).
 
-Er `_meta.counts.total` under 50, udvid perioden og hent igen: 90 dage, så 180, så 365. Stop ved 50 hits eller ved 365 dage. Er der stadig under 50 hits på et år, kør auditten alligevel og skriv tydeligt i rapporten at datagrundlaget er spinkelt.
+Er det samlede antal hits for hele perioden (ikke kun den første side) under 50, udvid perioden og hent igen: 90 dage, så 180, så 365. Stop ved 50 hits eller ved 365 dage. Er der stadig under 50 hits på et år, kør auditten alligevel og skriv tydeligt i rapporten at datagrundlaget er spinkelt.
 
-En aktiv profil kan returnere flere millioner tegn på en måned. Det er ikke et problem, men det afgør hvordan svaret skal håndteres:
+En aktiv profil kan returnere flere millioner tegn på en måned. Læs aldrig rådata ind i sin helhed. Få dem i stedet på fil, i denne rækkefølge:
 
-- Er svaret for stort til at læse ind, bliver det gemt som en fil, og filstien står i fejlbeskeden. Kopiér stien og brug filen direkte i næste trin. Læs aldrig rådata ind i sin helhed.
-- Kommer svaret ind i samtalen, fordi profilen er lille, så skriv det til `raa.json` i arbejdsmappen, så resten af arbejdsgangen er den samme.
-- Flere perioder kan hentes hver for sig og gives til scriptet samlet. Dubletter fjernes på url.
+1. **Brug `_meta.download_url`, hvis svaret har den, og du kan hente filer** (kodekørsel og netadgang). Den indeholder hele resultatet og er kun gyldig i ca. 15 minutter:
+   ```bash
+   curl -sSf -o raa.json "<download_url>"
+   ```
+2. Har din agent selv gemt svaret som en fil, fordi det var for stort, så brug den filsti direkte i næste trin.
+3. Ellers: hent alle sider med `offset=_meta.paging.next_offset`, indtil `has_more` er `false`, og gem hver side som sin egen fil (`raa1.json`, `raa2.json` ...). Teksterne er forkortede i sider, så nævn det i rapporten.
+
+Flere perioder eller sider kan gives til scriptet samlet. Dubletter fjernes på url.
 
 ### 4. Kør lint
 
