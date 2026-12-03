@@ -1,6 +1,11 @@
 ---
 name: overskrift-soegeprofil-audit
 description: "Brug denne skill når brugeren vil have et eftersyn, audit, kvalitetstjek eller review af en søgeprofil i Overskrift.dk, eller spørger om en søgning er god nok, rammer rigtigt, larmer eller mangler noget. Trigger på profilnavn plus ord som audit, eftersyn, kvalitet, støj, falske hits, dækning, forbedre søgestreng."
+license: MIT
+compatibility: "Kræver Python 3.9+ og adgang til Overskrifts MCP-værktøjer (list_search_terms, get_media_hits)."
+metadata:
+  version: "1.1"
+  author: Overskrift.dk
 ---
 
 # Audit af Overskrift-søgeprofil

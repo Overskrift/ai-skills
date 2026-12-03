@@ -5,6 +5,7 @@
 - `pptxgenjs` er bundtet i `scripts/vendor/`. `npm install` og netadgang er ikke
   længere nødvendig for at lave PowerPoint.
 - Uden Node.js leveres HTML-rapporten alene, og brugeren får det at vide.
+- `license`, `compatibility` og `metadata.version` tilføjet i frontmatter.
 
 ## 2.0 (2026-10-05)
 
