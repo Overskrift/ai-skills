@@ -2,7 +2,7 @@
 name: medieomtale-analyse
 description: "Brug denne skill når brugeren vil have en analyse eller rapport over medieomtaler fra Overskrift.dk, enten fra en JSON-eksport (felterne `_meta` og `posts`) eller hentet via Overskrifts MCP-værktøjer (list_search_terms, get_media_hits). Trigger når brugeren uploader eller henviser til sådan en fil, eller beder om at analysere medieomtale, presseomtale eller mediedækning af en organisation eller et emne i en periode, fx \"analysér dette\", \"lav en rapport\", \"medieanalyse for uge 40\" eller \"hvad siger medierne om X\". Outputtet er en selvstændig HTML-rapport og, når Node.js er tilgængelig, en PowerPoint-præsentation (.pptx) med de samme nøgletal. Brug den IKKE til eftersyn af søgeprofiler eller til blogindlæg om Overskrift."
 license: MIT
-compatibility: "Kræver Python 3.9+. PowerPoint kræver desuden Node.js 18+. Ingen pakkeinstallation. Netadgang bruges kun til evt. at hente data fra Overskrift."
+compatibility: "Kræver Python 3.9+. PowerPoint kræver desuden Node.js 18+. Ingen pakkeinstallation. Netadgang bruges kun til evt. at hente data fra Overskrift (https://www.overskrift.dk/mcp-server)."
 metadata:
   version: "2.1"
   author: Overskrift.dk
@@ -78,7 +78,10 @@ Det er løst i `scripts/`. Mangler scriptet noget, så ret det dér.
 
 **Har brugeren uploadet en eksportfil**, så kopiér den til `input.json`.
 
-**Ellers via Overskrifts MCP-server:**
+**Ellers via Overskrifts MCP-server** (`https://www.overskrift.dk/mcp-server`, login med
+Overskrift-konto via OAuth). Har du ikke værktøjerne `list_search_terms` og
+`get_media_hits`, så bed brugeren tilføje serveren som connector eller
+MCP-server i din agent, eller vedhæfte en JSON-eksport.
 
 1. Kald `list_search_terms` og find søgeprofilens `id` ud fra brugerens emne.
    Er flere profiler mulige, så spørg.

@@ -7,5 +7,11 @@
   },
   "homepage": "https://github.com/Overskrift/ai-skills",
   "repository": "https://github.com/Overskrift/ai-skills",
-  "license": "MIT"
+  "license": "MIT",
+  "mcpServers": {
+    "overskrift": {
+      "type": "http",
+      "url": "https://www.overskrift.dk/mcp-server"
+    }
+  }
 }

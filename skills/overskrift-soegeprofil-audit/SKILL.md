@@ -2,7 +2,7 @@
 name: overskrift-soegeprofil-audit
 description: "Brug denne skill når brugeren vil have et eftersyn, audit, kvalitetstjek eller review af en søgeprofil i Overskrift.dk, eller spørger om en søgning er god nok, rammer rigtigt, larmer eller mangler noget. Trigger på profilnavn plus ord som audit, eftersyn, kvalitet, støj, falske hits, dækning, forbedre søgestreng."
 license: MIT
-compatibility: "Kræver Python 3.9+ og adgang til Overskrifts MCP-værktøjer (list_search_terms, get_media_hits)."
+compatibility: "Kræver Python 3.9+ og adgang til Overskrifts MCP-værktøjer (list_search_terms, get_media_hits) på https://www.overskrift.dk/mcp-server."
 metadata:
   version: "1.1"
   author: Overskrift.dk
@@ -45,7 +45,9 @@ mkdir -p ./audit-arbejde && cd ./audit-arbejde
 
 Overskrifts MCP-værktøjer omtales her ved deres korte navne, `list_search_terms`
 og `get_media_hits`. Din agent kan vise dem med et præfiks. Har du ikke adgang
-til dem, så sig til brugeren, at Overskrifts MCP-server skal forbindes først.
+til dem, så bed brugeren tilføje Overskrifts MCP-server,
+`https://www.overskrift.dk/mcp-server`, som connector eller MCP-server i din agent
+og logge ind med sin Overskrift-konto.
 
 ## Reference-filer
 

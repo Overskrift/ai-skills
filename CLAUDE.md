@@ -30,6 +30,10 @@ CI runs the first, second, fourth and last. Pushing a `v*` tag creates a GitHub 
 - `SKILL.md` stays under 500 lines, `description` under 1024 characters; code goes in `scripts/`, detail in `references/`.
 - Bump `metadata.version` in the frontmatter when a skill changes. `.claude-plugin/plugin.json` deliberately has no `version`, so Claude Code users get every commit.
 
+## Overskrift MCP server
+
+`https://www.overskrift.dk/mcp-server` (streamable HTTP, OAuth). The address appears in `.claude-plugin/plugin.json`, `README.md` and both skills (body and `compatibility`); change them together.
+
 ## Skills
 
 ### `skills/medieomtale-analyse` — media-mention report from an Overskrift.dk JSON export or MCP

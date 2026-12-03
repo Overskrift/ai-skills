@@ -9,7 +9,7 @@ En *skill* er en mappe med en `SKILL.md`, som lærer en AI-agent at løse en bes
 | Skill | Hvad den gør | Brug den når | Krav |
 |-------|--------------|--------------|------|
 | [`medieomtale-analyse`](skills/medieomtale-analyse/SKILL.md) | Laver en visuel medieanalyse som selvstændig HTML-fil og PowerPoint | Du har forbundet din AI til Overskrift via MCP, eller har hentet en JSON-fil med medieomtaler og vil have en rapport | Python 3.9+. PowerPoint kræver også Node.js 18+ |
-| [`overskrift-soegeprofil-audit`](skills/overskrift-soegeprofil-audit/SKILL.md) | Gennemgår en søgeprofil i Overskrift.dk: er søgestrengen korrekt, rammer den rigtigt, og mangler den noget. Resultatet er en rapport i chatten | Du vil vide, om en søgning larmer, går glip af omtaler eller kan forbedres | Python 3.9+ og Overskrifts MCP-server |
+| [`overskrift-soegeprofil-audit`](skills/overskrift-soegeprofil-audit/SKILL.md) | Gennemgår en søgeprofil i Overskrift.dk: er søgestrengen korrekt, rammer den rigtigt, og mangler den noget. Resultatet er en rapport i chatten | Du vil vide, om en søgning larmer, går glip af omtaler eller kan forbedres | Python 3.9+ og [Overskrifts MCP-server](#forbind-til-overskrift) |
 
 Der skal ikke installeres pakker. Din agent skal kunne køre kode.
 
@@ -33,6 +33,8 @@ Menuerne ændrer sig jævnligt. Se appens egen hjælp, hvis de ikke passer.
 /plugin marketplace add Overskrift/ai-skills
 /plugin install overskrift-skills@overskrift
 ```
+
+Plugin'et sætter også [Overskrifts MCP-server](#forbind-til-overskrift) op.
 
 ### I andre kodeagenter
 
@@ -60,7 +62,25 @@ Eller manuelt: kopiér skill-mappen til `~/.agents/skills/` (Codex, Mistral Vibe
 
 ## Forbind til Overskrift
 
-`overskrift-soegeprofil-audit` henter data gennem Overskrifts MCP-server, og `medieomtale-analyse` kan gøre det samme. Kontakt [Overskrift.dk](https://overskrift.dk) for adresse og adgang, og tilføj serveren som connector eller MCP-server i din agent. `medieomtale-analyse` virker også uden: vedhæft blot en JSON-eksport fra Overskrift.
+`overskrift-soegeprofil-audit` henter data gennem Overskrifts MCP-server, og `medieomtale-analyse` kan gøre det samme. `medieomtale-analyse` virker også uden: vedhæft blot en JSON-eksport fra Overskrift.
+
+**Serverens adresse:**
+
+```text
+https://www.overskrift.dk/mcp-server
+```
+
+Du logger ind med din Overskrift-konto i browseren (OAuth). Der skal ikke oprettes API-nøgler.
+
+| Agent | Sådan tilføjer du serveren |
+|-------|----------------------------|
+| **Claude** (claude.ai og desktop) | Customize → Connectors → tilføj en custom connector med adressen. På Team og Enterprise skal en ejer tilføje den først |
+| **Claude Code** | Følger med plugin'et. Kør `/mcp` for at logge ind. Uden plugin: `claude mcp add --transport http overskrift https://www.overskrift.dk/mcp-server` |
+| **ChatGPT** | Plugins → "+" → Add custom MCP server, vælg OAuth. Kan kræve, at en administrator tillader det |
+| **Codex** | `codex mcp add overskrift --url https://www.overskrift.dk/mcp-server` og derefter `codex mcp login overskrift` |
+| **GitHub Copilot i VS Code** | Chat: Open Customizations → MCP Servers → Add Server → HTTP, og indsæt adressen |
+| **Gemini CLI** | I `settings.json`: `{"mcpServers": {"overskrift": {"httpUrl": "https://www.overskrift.dk/mcp-server"}}}` |
+| **Mistral Vibe CLI** | `vibe mcp add overskrift --url https://www.overskrift.dk/mcp-server` |
 
 ## Eksempler
 
