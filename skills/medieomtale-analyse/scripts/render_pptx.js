@@ -5,33 +5,14 @@
  * chart-opsætning er fast kode her. Det eneste input der varierer fra analyse
  * til analyse, er selve data-filerne.
  *
- * Brug (kør fra arbejdsmappen, hvor pptxgenjs er installeret):
+ * Brug:
  *   node <skill>/scripts/render_pptx.js <metrics.json> <topics_resolved.json> --logo <logo.png> --out <output.pptx>
  *
- * pptxgenjs findes via: normal Node-opløsning, NODE_PATH, eller node_modules i
- * den aktuelle arbejdsmappe. Skill-mappen kan være skrivebeskyttet, så
- * installér ikke pakken dér.
+ * pptxgenjs ligger bundtet i vendor/ (genskabes med tools/build_vendor.sh i
+ * skillens kilde), så der skal hverken installeres pakker eller bruges net.
  */
 const fs = require("fs");
-const path = require("path");
-
-function loadPptxgen() {
-  try {
-    return require("pptxgenjs");
-  } catch (e) {
-    try {
-      return require(require.resolve("pptxgenjs", { paths: [process.cwd()] }));
-    } catch (e2) {
-      console.error(
-        "FEJL: pptxgenjs er ikke installeret. Kør i arbejdsmappen:\n" +
-        "  npm install --no-save pptxgenjs@^4\n" +
-        "og kør derefter scriptet fra samme mappe (eller sæt NODE_PATH til dens node_modules)."
-      );
-      process.exit(1);
-    }
-  }
-}
-const pptxgen = loadPptxgen();
+const pptxgen = require("./vendor/pptxgenjs.js");
 
 function parseArgs(argv) {
   const positional = [];

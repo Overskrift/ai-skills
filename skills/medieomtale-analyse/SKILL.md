@@ -1,6 +1,6 @@
 ---
 name: medieomtale-analyse
-description: "Brug denne skill når brugeren vil have en analyse eller rapport over medieomtaler fra Overskrift.dk, enten fra en JSON-eksport (felterne `_meta` og `posts`) eller hentet via Overskrifts MCP-værktøjer (list_search_terms, get_media_hits). Trigger når brugeren uploader eller henviser til sådan en fil, eller beder om at analysere medieomtale, presseomtale eller mediedækning af en organisation eller et emne i en periode, fx \"analysér dette\", \"lav en rapport\", \"medieanalyse for uge 40\" eller \"hvad siger medierne om X\". Outputtet er altid en selvstændig HTML-rapport SAMT en PowerPoint-præsentation (.pptx) med de samme nøgletal. Brug den IKKE til eftersyn af søgeprofiler eller til blogindlæg om Overskrift."
+description: "Brug denne skill når brugeren vil have en analyse eller rapport over medieomtaler fra Overskrift.dk, enten fra en JSON-eksport (felterne `_meta` og `posts`) eller hentet via Overskrifts MCP-værktøjer (list_search_terms, get_media_hits). Trigger når brugeren uploader eller henviser til sådan en fil, eller beder om at analysere medieomtale, presseomtale eller mediedækning af en organisation eller et emne i en periode, fx \"analysér dette\", \"lav en rapport\", \"medieanalyse for uge 40\" eller \"hvad siger medierne om X\". Outputtet er en selvstændig HTML-rapport og, når Node.js er tilgængelig, en PowerPoint-præsentation (.pptx) med de samme nøgletal. Brug den IKKE til eftersyn af søgeprofiler eller til blogindlæg om Overskrift."
 ---
 
 # Medieomtale-analyse (Overskrift.dk)
@@ -9,7 +9,10 @@ Du skal producere en professionel, visuelt rig medieomtaleanalyse som **to filer
 1. En selvstændig HTML-rapport (ingen eksterne skrifttyper, scripts eller billeder)
 2. En PowerPoint-præsentation (.pptx) med de samme nøgletal
 
-Skillen er skrevet til enhver agent der kan køre Python 3.9+ og Node 18+.
+Skillen er skrevet til enhver agent der kan køre Python 3.9+ og Node 18+. Der
+skal ikke installeres pakker. Findes Node ikke, så lever HTML-rapporten alene,
+spring PPTX-kommandoen over, og sig tydeligt til brugeren, at der ikke er lavet
+en PowerPoint, og hvorfor.
 
 ## Modelkrav (læs før du går i gang)
 
@@ -35,11 +38,10 @@ temaer og optællinger, og dens kontekstvindue rækker ikke til store datasæt.
 SKILL_DIR=/sti/til/medieomtale-analyse   # tilpas
 WORK=./medieanalyse-musik-i-lejet         # tilpas
 mkdir -p "$WORK" && cd "$WORK"
-npm install --no-save pptxgenjs@^4        # én gang pr. arbejdsmappe (kun til PPTX)
 ```
 
-Python-scripts bruger kun standardbiblioteket. `render_pptx.js` finder
-`pptxgenjs` i arbejdsmappens `node_modules` (eller via `NODE_PATH`).
+Python-scripts bruger kun standardbiblioteket. `render_pptx.js` bruger den
+`pptxgenjs`, der ligger i `$SKILL_DIR/scripts/vendor/`. Kør ikke `npm install`.
 
 ## Overblik: 5 trin, hvoraf kun ét kræver din dømmekraft
 
@@ -195,7 +197,7 @@ ud, så ret i scriptene (i skillens kilde) i stedet for at bygge den om ad hoc.
 
 ### Tjek før du afleverer
 
-- Kør begge render-scripts uden fejl, og åbn/se HTML-filen.
+- Kør render-scripts uden fejl, og åbn/se HTML-filen.
 - Antallet af dage i KPI'en svarer til den bestilte periode.
 - Fortæl brugeren om advarsler fra scripts (fx skøn i stedet for optælling,
   forkortede tekster fra paging eller falske hits i søgeprofilen).

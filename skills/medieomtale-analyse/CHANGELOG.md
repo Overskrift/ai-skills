@@ -1,5 +1,11 @@
 # Changelog: medieomtale-analyse
 
+## 2.1 (2026-12-03)
+
+- `pptxgenjs` er bundtet i `scripts/vendor/`. `npm install` og netadgang er ikke
+  længere nødvendig for at lave PowerPoint.
+- Uden Node.js leveres HTML-rapporten alene, og brugeren får det at vide.
+
 ## 2.0 (2026-10-05)
 
 Pipelinen har fået et nyt trin og et nyt `topics.json`-format. Kørsler med den

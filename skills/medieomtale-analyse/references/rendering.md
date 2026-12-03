@@ -70,7 +70,8 @@ felter der står i `topics_resolved.json`, så HTML og PPTX altid er ens.
 | `scripts/compute_metrics.py` | Trin 1: dedup, nøgletal, `metrics.json` + `substantive.json` | Python 3.9+, standardbibliotek |
 | `scripts/resolve_topics.py` | Trin 3: validerer `topics.json`, tæller, beregner felter og farver | Standardbibliotek, `svg_helpers.py` |
 | `scripts/render_html.py` | Trin 4: HTML-rapport | Standardbibliotek, `svg_helpers.py` |
-| `scripts/render_pptx.js` | Trin 4: PPTX | Node 18+, `pptxgenjs` (installeres i arbejdsmappen) |
+| `scripts/render_pptx.js` | Trin 4: PPTX | Node 18+, `vendor/pptxgenjs.js` |
+| `scripts/vendor/` | Bundtet `pptxgenjs` og licenser. Ret ikke i hånden, genskab med `tools/build_vendor.sh` i skillens kilderepo | |
 | `scripts/svg_helpers.py` | SVG-primitiver, `PALETTE`, `apportion_squares` | Standardbibliotek |
 | `assets/overskrift-logo.svg` | Logo til HTML-footeren | |
 | `assets/overskrift-logo.png` | Samme logo prærenderet til PPTX | |
