@@ -90,7 +90,7 @@ Du logger ind med din Overskrift-konto i browseren (OAuth). Der skal ikke oprett
 
 - *"Giv mig en analyse af medieomtalerne der nævner folkeskolen for den seneste uge"* (forbinder via MCP) → `medieomtale-analyse`
 - *"Analysér denne fil fra Overskrift og lav en rapport"* (vedhæft JSON-eksporten) → `medieomtale-analyse`
-- *"Lav et eftersyn af søgeprofilen ‘Musik i Lejet’"* → `overskrift-soegeprofil-audit`
+- *"Lav et eftersyn af søgeprofilen ‘Folkeskolen’"* → `overskrift-soegeprofil-audit`
 
 ## Struktur
 
