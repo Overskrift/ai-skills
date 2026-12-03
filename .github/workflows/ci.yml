@@ -21,6 +21,7 @@ jobs:
           node-version: "18"
       - run: python3 tools/check_skills.py
       - run: python3 -m unittest discover -s tests -v
+      - run: python3 tools/build_zips.py
       - name: Valider mod Agent Skills-specifikationen
         run: gh skill publish --dry-run
         env:
