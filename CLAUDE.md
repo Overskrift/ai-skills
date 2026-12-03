@@ -34,6 +34,8 @@ CI runs the first, second, fourth and last. Pushing a `v*` tag creates a GitHub 
 
 `https://www.overskrift.dk/mcp-server` (streamable HTTP, OAuth). The address appears in `.claude-plugin/plugin.json`, `README.md` and both skills (body and `compatibility`); change them together.
 
+Gemini in the browser has no MCP access (Gemini models inside e.g. Antigravity do), so skills that require MCP are listed in `NEEDS_MCP` in `tools/build_zips.py` and get no Gemini zip.
+
 ## Skills
 
 ### `skills/medieomtale-analyse` — media-mention report from an Overskrift.dk JSON export or MCP

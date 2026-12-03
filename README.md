@@ -22,7 +22,7 @@ Der skal ikke installeres pakker. Din agent skal kunne køre kode.
 | **Claude** (claude.ai og desktop) | [medieomtale-analyse.zip](https://github.com/Overskrift/ai-skills/releases/latest/download/medieomtale-analyse.zip) · [overskrift-soegeprofil-audit.zip](https://github.com/Overskrift/ai-skills/releases/latest/download/overskrift-soegeprofil-audit.zip) | Slå kodekørsel til under Indstillinger. Gå til Customize → Skills → "+" → Upload a skill |
 | **ChatGPT** | samme filer som til Claude | Plugins → Skills → Add → Upload from your computer. Ifølge OpenAI kræver skills Business, Enterprise, Healthcare eller Edu |
 | **Microsoft 365 Copilot** | samme filer som til Claude | Customize → Skills → Add → Upload skill, hvis din organisation har slået det til |
-| **Gemini** | [medieomtale-analyse-gemini.zip](https://github.com/Overskrift/ai-skills/releases/latest/download/medieomtale-analyse-gemini.zip) · [overskrift-soegeprofil-audit-gemini.zip](https://github.com/Overskrift/ai-skills/releases/latest/download/overskrift-soegeprofil-audit-gemini.zip) | Skills-siden → Create → Upload. Scripts har ikke netadgang i Gemini |
+| **Gemini** i browseren | [medieomtale-analyse-gemini.zip](https://github.com/Overskrift/ai-skills/releases/latest/download/medieomtale-analyse-gemini.zip) | Skills-siden → Create → Upload. Ingen MCP-adgang og ingen netadgang for scripts: vedhæft en JSON-eksport fra Overskrift. Søgeprofil-eftersyn virker ikke her, brug [Antigravity](#i-andre-kodeagenter) |
 | **Mistral Vibe** (web) | samme filer som til Claude, pakket ud | Context → Skills → Import, og vælg hele skill-mappen |
 
 Menuerne ændrer sig jævnligt. Se appens egen hjælp, hvis de ikke passer.
@@ -48,6 +48,7 @@ gh skill install Overskrift/ai-skills medieomtale-analyse --agent github-copilot
 |-------|-----------|
 | GitHub Copilot | `github-copilot` |
 | Codex | `codex` |
+| Antigravity (også med Gemini-modeller) | `antigravity` |
 | Gemini CLI | `gemini-cli` |
 | Mistral Vibe CLI | `mistral-vibe` |
 | Claude Code | `claude-code` |
@@ -64,6 +65,8 @@ Eller manuelt: kopiér skill-mappen til `~/.agents/skills/` (Codex, Mistral Vibe
 
 `overskrift-soegeprofil-audit` henter data gennem Overskrifts MCP-server, og `medieomtale-analyse` kan gøre det samme. `medieomtale-analyse` virker også uden: vedhæft blot en JSON-eksport fra Overskrift.
 
+Gemini i browseren giver ikke adgang til MCP-servere. Vil du bruge Gemini-modeller sammen med Overskrifts MCP-server, så brug fx Antigravity.
+
 **Serverens adresse:**
 
 ```text
@@ -79,6 +82,7 @@ Du logger ind med din Overskrift-konto i browseren (OAuth). Der skal ikke oprett
 | **ChatGPT** | Plugins → "+" → Add custom MCP server, vælg OAuth. Kan kræve, at en administrator tillader det |
 | **Codex** | `codex mcp add overskrift --url https://www.overskrift.dk/mcp-server` og derefter `codex mcp login overskrift` |
 | **GitHub Copilot i VS Code** | Chat: Open Customizations → MCP Servers → Add Server → HTTP, og indsæt adressen |
+| **Antigravity** | I `~/.gemini/config/mcp_config.json`: `{"mcpServers": {"overskrift": {"serverUrl": "https://www.overskrift.dk/mcp-server"}}}` |
 | **Gemini CLI** | I `settings.json`: `{"mcpServers": {"overskrift": {"httpUrl": "https://www.overskrift.dk/mcp-server"}}}` |
 | **Mistral Vibe CLI** | `vibe mcp add overskrift --url https://www.overskrift.dk/mcp-server` |
 
