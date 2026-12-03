@@ -1,0 +1,151 @@
+{
+ "_meta": {
+  "source": "Overskrift.dk",
+  "query": {
+   "searchterm": "\"Eksempelfestivalen\""
+  },
+  "period": {
+   "from": 1789941600,
+   "to": 1790546399,
+   "timezone": "Europe/Copenhagen",
+   "label": "7 dage"
+  },
+  "counts": {
+   "total": 12
+  }
+ },
+ "posts": [
+  {
+   "item_url": "https://example.com/omtale/0",
+   "item_title": "Eksempelfestivalen udvider programmet (1)",
+   "item_desc": "<mark>Eksempelfestivalen</mark> i Testby tilføjer to nye scener og flere frivillige til næste sommer.",
+   "item_date": 1789970400,
+   "groupkey": "websites",
+   "title": "Eksempelavisen.dk",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/1",
+   "item_title": "Naboer klager over støj fra Eksempelfestivalen (2)",
+   "item_desc": "Beboere nær pladsen ønsker kortere spilletid, og kommunen vil holde et møde om støj.",
+   "item_date": 1790060400,
+   "groupkey": "websites",
+   "title": "Testby Posten",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/2",
+   "item_title": "Frivillige søges (3)",
+   "item_desc": "<mark>Eksempelfestivalen</mark> mangler frivillige til boder, oprydning og indgang i år.",
+   "item_date": 1790150400,
+   "groupkey": "facebook",
+   "title": "Facebooksiden Testby Nu",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/3",
+   "item_title": "Opskrift på festivalmad (4)",
+   "item_desc": "En blog om madlavning nævner <mark>Eksempelfestivalen</mark> i forbifarten uden mere om arrangementet.",
+   "item_date": 1790240400,
+   "groupkey": "linkedin",
+   "title": "LinkedIn: Opdigtet Person",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/4",
+   "item_title": "Eksempelfestivalen udvider programmet (5)",
+   "item_desc": "<mark>Eksempelfestivalen</mark> i Testby tilføjer to nye scener og flere frivillige til næste sommer.",
+   "item_date": 1790330400,
+   "groupkey": "websites",
+   "title": "Eksempelavisen.dk",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/5",
+   "item_title": "Naboer klager over støj fra Eksempelfestivalen (6)",
+   "item_desc": "Beboere nær pladsen ønsker kortere spilletid, og kommunen vil holde et møde om støj.",
+   "item_date": 1790420400,
+   "groupkey": "websites",
+   "title": "Testby Posten",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/6",
+   "item_title": "Frivillige søges (7)",
+   "item_desc": "<mark>Eksempelfestivalen</mark> mangler frivillige til boder, oprydning og indgang i år.",
+   "item_date": 1790510400,
+   "groupkey": "facebook",
+   "title": "Facebooksiden Testby Nu",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/7",
+   "item_title": "Opskrift på festivalmad (8)",
+   "item_desc": "En blog om madlavning nævner <mark>Eksempelfestivalen</mark> i forbifarten uden mere om arrangementet.",
+   "item_date": 1789995600,
+   "groupkey": "linkedin",
+   "title": "LinkedIn: Opdigtet Person",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/8",
+   "item_title": "Eksempelfestivalen udvider programmet (9)",
+   "item_desc": "<mark>Eksempelfestivalen</mark> i Testby tilføjer to nye scener og flere frivillige til næste sommer.",
+   "item_date": 1790085600,
+   "groupkey": "websites",
+   "title": "Eksempelavisen.dk",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/9",
+   "item_title": "Naboer klager over støj fra Eksempelfestivalen (10)",
+   "item_desc": "Beboere nær pladsen ønsker kortere spilletid, og kommunen vil holde et møde om støj.",
+   "item_date": 1790175600,
+   "groupkey": "websites",
+   "title": "Testby Posten",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/10",
+   "item_title": "Frivillige søges (11)",
+   "item_desc": "<mark>Eksempelfestivalen</mark> mangler frivillige til boder, oprydning og indgang i år.",
+   "item_date": 1790265600,
+   "groupkey": "facebook",
+   "title": "Facebooksiden Testby Nu",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  },
+  {
+   "item_url": "https://example.com/omtale/11",
+   "item_title": "Opskrift på festivalmad (12)",
+   "item_desc": "En blog om madlavning nævner <mark>Eksempelfestivalen</mark> i forbifarten uden mere om arrangementet.",
+   "item_date": 1790355600,
+   "groupkey": "linkedin",
+   "title": "LinkedIn: Opdigtet Person",
+   "siteurl": "https://example.com/",
+   "searchterm": "\"Eksempelfestivalen\"",
+   "language": "da"
+  }
+ ]
+}

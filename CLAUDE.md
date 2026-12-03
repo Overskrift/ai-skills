@@ -4,35 +4,65 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-Overskrift.dk's open, reusable AI skills (Claude, Codex, Copilot and other compatible agents), MIT-style open usage per `README.md`. Each skill is a directory under `skills/<name>/` whose entry point is a `SKILL.md` (YAML frontmatter with `name` + `description`, then instructions). There is no repo-level build, lint or test setup; `install/` is currently empty. All skill content, user-facing output and skill prose are in **Danish** — keep new text in Danish.
+Overskrift.dk's open, reusable AI skills (Claude, ChatGPT, Copilot, Gemini, Mistral and other compatible agents), MIT licensed. Each skill is a directory under `skills/<name>/` whose entry point is a `SKILL.md` (YAML frontmatter, then instructions), following the Agent Skills spec. All skill content, user-facing output and skill prose are in **Danish** — keep new text in Danish.
 
 The `description` in each SKILL.md frontmatter is the trigger text agents use to decide when to load the skill, so edit it deliberately.
 
+## Commands
+
+```bash
+python3 tools/check_skills.py                                    # frontmatter, size and file-count limits
+python3 -m unittest discover -s tests                            # smoke test of both skills (needs Node)
+python3 -m unittest tests.test_skills.SoegeprofilAudit           # one skill only
+python3 tools/build_zips.py                                      # upload zips in dist/
+tools/build_vendor.sh                                            # rebuild the bundled pptxgenjs (needs network)
+claude plugin validate .
+gh skill publish --dry-run
+```
+
+CI runs the first, second, fourth and last. Pushing a `v*` tag creates a GitHub release with the zips; README links to `releases/latest/download/<zip>`, so renaming a skill or zip breaks those links.
+
+## Portability rules for skills
+
+- No package installation and no network at run time, apart from optionally fetching data from Overskrift. Sandboxes such as Gemini's have no internet.
+- Agent-neutral wording: MCP tools by short name (`get_media_hits`), no agent-specific tool names or memory paths.
+- The skill directory may be read-only; all output goes to a working directory.
+- `SKILL.md` stays under 500 lines, `description` under 1024 characters; code goes in `scripts/`, detail in `references/`.
+- Bump `metadata.version` in the frontmatter when a skill changes. `.claude-plugin/plugin.json` deliberately has no `version`, so Claude Code users get every commit.
+
+## Overskrift MCP server
+
+`https://www.overskrift.dk/mcp-server` (streamable HTTP, OAuth). The address appears in `.claude-plugin/plugin.json`, `README.md` and both skills (body and `compatibility`); change them together.
+
+Gemini in the browser has no MCP access (Gemini models inside e.g. Antigravity do), so skills that require MCP are listed in `NEEDS_MCP` in `tools/build_zips.py` and get no Gemini zip.
+
 ## Skills
 
-### `skills/medieomtale-analyse` — media-mention report from an Overskrift.dk JSON export
+### `skills/medieomtale-analyse` — media-mention report from an Overskrift.dk JSON export or MCP
 
 Design principle: everything deterministic lives in tested scripts; the agent only does the one qualitative step. Fix bugs/new needs in the scripts rather than re-implementing ad hoc in an analysis (SKILL.md says this explicitly).
 
-Pipeline (run from the skill directory):
+Pipeline (run from a working directory, `S` = the skill's `scripts/`):
 
 ```bash
-python3 scripts/compute_metrics.py <input.json> --outdir <dir> --org-name "<Navn>"   # → metrics.json + substantive.json (stdlib only)
-# agent reads substantive.json, writes topics.json (exactly 5 topics, format in SKILL.md)
-python3 scripts/render_html.py metrics.json substantive.json topics.json --logo assets/overskrift-logo.svg --out <navn>-medieanalyse-<måned><år>.html
-npm install pptxgenjs   # once per environment; only dependency (package.json)
-node scripts/render_pptx.js metrics.json topics.json --logo assets/overskrift-logo.png --out <navn>-medieanalyse-<måned><år>.pptx
+python3 $S/compute_metrics.py <input.json> --outdir . --org-name "<Navn>"   # → metrics.json + substantive.json
+# agent reads substantive.json, writes topics.json (format in SKILL.md)
+python3 $S/resolve_topics.py metrics.json substantive.json topics.json --out topics_resolved.json
+python3 $S/render_html.py metrics.json topics_resolved.json --logo $S/../assets/overskrift-logo.svg --out <navn>.html
+node $S/render_pptx.js metrics.json topics_resolved.json --logo $S/../assets/overskrift-logo.png --out <navn>.pptx
 ```
 
 Architecture notes that span files:
-- `compute_metrics.py` dedupes posts on `item_url` first, and formats all dates in Danish (`DD/MM-YYYY`) and channel names in Danish; renderers must not re-format.
-- `substantive.json` `idx` values are what `topics.json` `example_idx` refers to.
-- `render_html.py` uses `svg_helpers.py` (hand-built SVG charts, `PALETTE`, `apportion_squares()`); `render_pptx.js` reimplements the same logic in JS (`apportionSquares()`). The Top 5 "waffle" chart is a fixed 10×10 grid allocated with largest-remainder apportionment against `metrics.total` (not the top-5 sum), with a grey "Øvrige omtaler" bucket — changes to allocation, palette or section order must be made in **both** the HTML and PPTX renderers to keep them consistent.
-- PPTX has 7 fixed slides and no closing slide (logo sits bottom-right on the last one). Logo is prerendered PNG so no cairosvg is needed.
+- `compute_metrics.py` dedupes posts on URL first, and formats all dates and channel names in Danish; renderers must not re-format.
+- `substantive.json` `idx` values are what `topics.json` `post_idx`/`example_idx` refer to.
+- `resolve_topics.py` owns the numbers for the Top 5 "waffle" chart (10×10 grid, largest-remainder apportionment against `metrics.total`, grey "Øvrige omtaler" bucket). Both renderers only draw its output.
+- `render_pptx.js` keeps its own copy of `PALETTE` (also in `svg_helpers.py`); layout or section changes usually need both renderers.
+- `scripts/vendor/` is generated by `tools/build_vendor.sh` from `tools/vendor-pptxgenjs/`; never edit by hand.
+- Details in `references/data-format.md` and `references/rendering.md`; log changes in `CHANGELOG.md`.
 
 ### `skills/overskrift-soegeprofil-audit` — audit of an Overskrift search profile
 
-Single 976-line `SKILL.md`, no `scripts/` directory: the helper `overskrift_audit.py` is embedded verbatim in the "Script" section of SKILL.md, and the agent writes it out to the working directory at run time (only if not already present). Consequences when editing:
-- The Python source lives inside the markdown; keep it in sync with the workflow steps that reference its subcommands (`lint`, `prepare`, `expansions`, `sample`, `mark`, `inspect`, `attribute`).
+`SKILL.md` holds the workflow, `scripts/overskrift_audit.py` the deterministic logic (subcommands `lint`, `prepare`, `expansions`, `sample`, `mark`, `inspect`, `attribute`; keep in sync with the workflow steps), `references/` the search syntax and known limitations.
+
 - The skill is used by Overskrift's customers, so the "Sprogbrug over for kunder" rules apply: never name underlying search/database technology or expose internal ids in the report; describe search behaviour functionally.
 - Output is a report in chat, no files unless asked.

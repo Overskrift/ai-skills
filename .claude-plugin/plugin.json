@@ -1,0 +1,17 @@
+{
+  "name": "overskrift-skills",
+  "description": "Overskrift.dk's skills til medieomtale-analyse og eftersyn af søgeprofiler",
+  "author": {
+    "name": "Overskrift.dk",
+    "url": "https://overskrift.dk"
+  },
+  "homepage": "https://github.com/Overskrift/ai-skills",
+  "repository": "https://github.com/Overskrift/ai-skills",
+  "license": "MIT",
+  "mcpServers": {
+    "overskrift": {
+      "type": "http",
+      "url": "https://www.overskrift.dk/mcp-server"
+    }
+  }
+}

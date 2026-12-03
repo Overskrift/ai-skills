@@ -1,0 +1,14 @@
+{
+  "name": "overskrift",
+  "description": "AI-skills fra Overskrift.dk til medieovervågning og medieomtaler",
+  "owner": {
+    "name": "Overskrift.dk"
+  },
+  "plugins": [
+    {
+      "name": "overskrift-skills",
+      "source": "./",
+      "description": "Medieomtale-analyse og eftersyn af søgeprofiler"
+    }
+  ]
+}
