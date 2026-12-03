@@ -1,0 +1,28 @@
+{
+ "topics": [
+  {
+   "title": "Udvidelse af programmet",
+   "desc": "Festivalen får nye scener.",
+   "post_idx": [
+    0,
+    1
+   ],
+   "example_idx": [
+    0,
+    1
+   ]
+  },
+  {
+   "title": "Støj og naboer",
+   "desc": "Naboer ønsker kortere spilletid.",
+   "post_idx": [
+    2,
+    3
+   ],
+   "example_idx": [
+    2,
+    3
+   ]
+  }
+ ]
+}
